@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Remove common URL tracking parameters locally, with a transparent preview.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Untrack Links</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7.1l3.2-3.2a4 4 0 0 0-5.7-5.7l-1.6 1.6m2.4 4.2a4 4 0 0 0-5.7-.1l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg></span> Untrack Links</div></header>
+<main class="wrap">
+<section class="hero"><h1>Untrack Links</h1><p>Remove common tracking parameters before sharing a link. See exactly what changes, then copy the clean list.</p></section>
+<div class="layout">
+<section class="card" aria-labelledby="input-heading"><h2 id="input-heading">1. Paste links</h2>
+<label for="source">Web addresses</label><p class="hint" id="input-help">One complete HTTP or HTTPS address per line. Paste up to 2,000 links.</p>
+<textarea id="source" rows="8" maxlength="500000" aria-describedby="input-help" placeholder="https://example.org/article?utm_source=newsletter"></textarea>
+<div class="actions"><button id="review">Review links</button><button class="alt" id="example">Load example</button></div>
+<p class="callout hint">Everything stays in this tab. The app does not open or check the links.</p>
+</section>
+<section class="card" aria-labelledby="output-heading"><h2 id="output-heading">2. Review and share</h2>
+<p id="status" role="status" class="status">Results will appear after you review the list.</p>
+<label for="output">Clean link list</label>
+<textarea id="output" rows="5" readonly spellcheck="false"></textarea>
+<div class="actions"><button id="copy" disabled>Copy list</button><button id="download" class="alt" disabled>Download .txt</button></div>
+<details id="details" hidden><summary>Changes and skipped lines</summary><ol id="changes"></ol></details>
+</section>
+</div>
+<footer>Open source · No accounts or analytics · Recognized signature parameters are left alone; the tool cannot detect every signed link or every tracker.</footer>
+</main>
+</body></html>
